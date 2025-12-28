@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxelTurtle 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <!-- Pyodide -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-cube"></div>
+                <span class="logo-text">VoxelTurtle</span>
+                <span class="logo-badge">3D</span>
+            </div>
+            <div class="header-actions">
+                <a href="docs.html" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span class="btn-text">Документация</span>
+                </a>
+                <button id="btn-examples" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="btn-text">Примеры</span>
+                </button>
+                <button id="btn-clear" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"></path>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    <span class="btn-text">Очистить</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Tab Navigation -->
+        <nav class="mobile-tabs">
+            <button id="tab-viewport" class="active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+                3D
+            </button>
+            <button id="tab-code">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Код
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- 3D Viewport -->
+            <div class="viewport-panel active">
+                <div class="panel-header">
+                    <span class="panel-title">3D Viewport</span>
+                    <div class="viewport-controls">
+                        <button id="btn-reset-camera" class="btn-icon" title="Сбросить камеру">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 4v6h6"></path>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                        </button>
+                        <button id="btn-toggle-grid" class="btn-icon active" title="Показать сетку">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                                <line x1="15" y1="3" x2="15" y2="21"></line>
+                            </svg>
+                        </button>
+                        <button id="btn-toggle-axes" class="btn-icon active" title="Показать оси">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <polyline points="16 6 12 2 8 6"></polyline>
+                                <polyline points="18 16 22 12 18 8"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="canvas-container"></div>
+                <div class="turtle-info">
+                    <span id="turtle-pos">Позиция: (0, 0, 0)</span>
+                    <span id="turtle-dir">Направление: вперёд</span>
+                </div>
+            </div>
+
+            <!-- Editor Panel -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span class="panel-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                        Python код
+                    </span>
+                    <button id="btn-run" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Запустить
+                    </button>
+                </div>
+                <div id="editor-container">
+                    <textarea id="code-editor"># VoxelTurtle 3D - Рисуй вокселями в 3D!
+# 
+# Доступные команды:
+#   forward(n)    - вперёд на n блоков
+#   backward(n)   - назад на n блоков
+#   up(n)         - вверх на n блоков
+#   down(n)       - вниз на n блоков
+#   left(angle)   - повернуть влево
+#   right(angle)  - повернуть вправо
+#   pitch_up(a)   - наклон вверх
+#   pitch_down(a) - наклон вниз
+#   penup()       - поднять перо
+#   pendown()     - опустить перо
+#   color(r,g,b)  - установить цвет (0-255)
+#   goto(x,y,z)   - телепорт в точку
+#   home()        - вернуться в начало
+
+# Пример: Цветная спираль
+from turtle3d import *
+
+color(255, 100, 50)  # Оранжевый
+
+for i in range(50):
+    forward(2)
+    up(1)
+    right(25)
+    # Меняем цвет
+    color(255 - i*4, 100 + i*2, 50 + i*3)
+</textarea>
+                </div>
+                
+                <!-- Console -->
+                <div class="console-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="4 17 10 11 4 5"></polyline>
+                                <line x1="12" y1="19" x2="20" y2="19"></line>
+                            </svg>
+                            Консоль
+                        </span>
+                        <button id="btn-clear-console" class="btn-icon" title="Очистить консоль">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="console-output">
+                        <div class="console-welcome">🐢 VoxelTurtle готов! Нажмите "Запустить" для выполнения кода.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Examples Modal -->
+        <div id="examples-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Примеры кода</h2>
+                    <button id="btn-close-modal" class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="examples-grid">
+                    <div class="example-card" data-example="cube">
+                        <div class="example-icon">📦</div>
+                        <h3>Куб</h3>
+                        <p>Построить воксельный куб</p>
+                    </div>
+                    <div class="example-card" data-example="spiral">
+                        <div class="example-icon">🌀</div>
+                        <h3>Спираль</h3>
+                        <p>3D спираль с градиентом</p>
+                    </div>
+                    <div class="example-card" data-example="stairs">
+                        <div class="example-icon">🪜</div>
+                        <h3>Лестница</h3>
+                        <p>Винтовая лестница</p>
+                    </div>
+                    <div class="example-card" data-example="pyramid">
+                        <div class="example-icon">🔺</div>
+                        <h3>Пирамида</h3>
+                        <p>Ступенчатая пирамида</p>
+                    </div>
+                    <div class="example-card" data-example="tree">
+                        <div class="example-icon">🌲</div>
+                        <h3>Дерево</h3>
+                        <p>Воксельное дерево</p>
+                    </div>
+                    <div class="example-card" data-example="rainbow">
+                        <div class="example-icon">🌈</div>
+                        <h3>Радуга</h3>
+                        <p>Красочная дуга</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p>Загрузка Python...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

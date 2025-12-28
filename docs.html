@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документация - VoxelTurtle 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1a2234;
+            --bg-elevated: #1e293b;
+            --accent-primary: #00f5d4;
+            --accent-secondary: #7b2cbf;
+            --accent-tertiary: #ff6b6b;
+            --accent-warning: #ffd93d;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #2d3b4f;
+            --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-cube {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 6px;
+            transform: rotate(45deg);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-badge {
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--bg-primary);
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-family: var(--font-main);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .btn-primary {
+            color: var(--bg-primary);
+            background: linear-gradient(135deg, var(--accent-primary), #00d4aa);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 245, 212, 0.3);
+        }
+
+        /* Main Layout */
+        .docs-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 70px;
+            width: 280px;
+            height: calc(100vh - 70px);
+            padding: 24px;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 150ms ease;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--bg-tertiary);
+            color: var(--accent-primary);
+        }
+
+        .sidebar-nav a.active {
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--accent-primary);
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 40px 60px;
+            max-width: 900px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 48px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--accent-primary);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Code blocks */
+        code {
+            font-family: var(--font-mono);
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-primary);
+        }
+
+        pre {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 16px 0 24px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .code-comment {
+            color: var(--text-muted);
+        }
+
+        .code-keyword {
+            color: var(--accent-secondary);
+        }
+
+        .code-function {
+            color: var(--accent-primary);
+        }
+
+        .code-string {
+            color: var(--accent-warning);
+        }
+
+        .code-number {
+            color: var(--accent-tertiary);
+        }
+
+        /* Function reference */
+        .func-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+            transition: border-color 150ms ease;
+        }
+
+        .func-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .func-name {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .func-params {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .func-desc {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .func-example {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        td {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        td code {
+            color: var(--accent-primary);
+        }
+
+        /* Info boxes */
+        .info-box {
+            display: flex;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info-box.tip {
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.3);
+        }
+
+        .info-box.warning {
+            background: rgba(255, 217, 61, 0.1);
+            border: 1px solid rgba(255, 217, 61, 0.3);
+        }
+
+        .info-box-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .info-box-content {
+            flex: 1;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .info-box-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Mobile */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                height: 100vh;
+                background: var(--bg-secondary);
+                z-index: 200;
+                transition: left 0.3s ease;
+                padding-top: 80px;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 199;
+            }
+
+            .sidebar-overlay.open {
+                display: block;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .func-card {
+                padding: 16px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-cube"></div>
+            <span class="logo-text">VoxelTurtle</span>
+            <span class="logo-badge">DOCS</span>
+        </a>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                Меню
+            </button>
+            <a href="index.html" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Редактор
+            </a>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Начало работы</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#intro" class="active">Введение</a></li>
+                    <li><a href="#quickstart">Быстрый старт</a></li>
+                    <li><a href="#coordinates">Система координат</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Движение</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#forward">forward() / backward()</a></li>
+                    <li><a href="#updown">up() / down()</a></li>
+                    <li><a href="#turn">left() / right()</a></li>
+                    <li><a href="#pitch">pitch_up() / pitch_down()</a></li>
+                    <li><a href="#goto">goto() / home()</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Рисование</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#pen">penup() / pendown()</a></li>
+                    <li><a href="#color">color()</a></li>
+                    <li><a href="#place">place()</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Примеры</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#example-spiral">Спираль</a></li>
+                    <li><a href="#example-cube">Куб</a></li>
+                    <li><a href="#example-fractal">Фрактал</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <h1 class="page-title">Документация VoxelTurtle 3D</h1>
+            <p class="page-subtitle">
+                Полное руководство по созданию 3D воксельной графики с помощью Python
+            </p>
+
+            <h2 id="intro">Введение</h2>
+            <p>
+                <strong>VoxelTurtle 3D</strong> — это библиотека для создания 3D графики с помощью воксельной черепашки.
+                Вдохновлённая классическим модулем <code>turtle</code> из Python, она позволяет рисовать в трёхмерном пространстве,
+                создавая воксельные конструкции командами движения.
+            </p>
+            <p>
+                Черепашка перемещается в 3D пространстве и оставляет за собой воксели (3D-пиксели). 
+                Вы управляете ей с помощью простых команд на Python.
+            </p>
+
+            <div class="info-box tip">
+                <span class="info-box-icon">💡</span>
+                <div class="info-box-content">
+                    <div class="info-box-title">Совет</div>
+                    <p class="info-box-text">
+                        Используйте <code>Ctrl+Enter</code> для быстрого запуска кода в редакторе!
+                    </p>
+                </div>
+            </div>
+
+            <h2 id="quickstart">Быстрый старт</h2>
+            <p>Начните с импорта модуля <code>turtle3d</code>:</p>
+            <pre><code><span class="code-keyword">from</span> turtle3d <span class="code-keyword">import</span> *
+
+<span class="code-comment"># Установим цвет</span>
+<span class="code-function">color</span>(<span class="code-number">255</span>, <span class="code-number">100</span>, <span class="code-number">50</span>)
+
+<span class="code-comment"># Нарисуем линию из 5 вокселей</span>
+<span class="code-function">forward</span>(<span class="code-number">5</span>)
+
+<span class="code-comment"># Повернём направо и нарисуем ещё</span>
+<span class="code-function">right</span>(<span class="code-number">90</span>)
+<span class="code-function">forward</span>(<span class="code-number">5</span>)</code></pre>
+
+            <h2 id="coordinates">Система координат</h2>
+            <p>VoxelTurtle использует правостороннюю систему координат:</p>
+            <table>
+                <tr>
+                    <th>Ось</th>
+                    <th>Направление</th>
+                    <th>Цвет оси</th>
+                </tr>
+                <tr>
+                    <td><code>X</code></td>
+                    <td>Вправо/влево</td>
+                    <td>🔴 Красный</td>
+                </tr>
+                <tr>
+                    <td><code>Y</code></td>
+                    <td>Вверх/вниз</td>
+                    <td>🟢 Зелёный</td>
+                </tr>
+                <tr>
+                    <td><code>Z</code></td>
+                    <td>Вперёд/назад</td>
+                    <td>🔵 Синий</td>
+                </tr>
+            </table>
+            <p>Черепашка начинает в точке <code>(0, 0, 0)</code> и смотрит вдоль положительной оси Z.</p>
+
+            <h2 id="forward">forward() / backward()</h2>
+            <div class="func-card">
+                <div class="func-name">forward(n=1)</div>
+                <div class="func-params">Параметры: n — количество блоков (по умолчанию 1)</div>
+                <div class="func-desc">
+                    Перемещает черепашку вперёд на <code>n</code> блоков в направлении взгляда.
+                    Если перо опущено, оставляет воксели.
+                </div>
+                <div class="func-example">forward(10)  <span class="code-comment"># Вперёд на 10 блоков</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">backward(n=1)</div>
+                <div class="func-params">Параметры: n — количество блоков (по умолчанию 1)</div>
+                <div class="func-desc">
+                    Перемещает черепашку назад на <code>n</code> блоков.
+                </div>
+                <div class="func-example">backward(5)  <span class="code-comment"># Назад на 5 блоков</span></div>
+            </div>
+
+            <p><strong>Сокращения:</strong> <code>fd()</code> = forward(), <code>bk()</code> = backward()</p>
+
+            <h2 id="updown">up() / down()</h2>
+            <div class="func-card">
+                <div class="func-name">up(n=1)</div>
+                <div class="func-params">Параметры: n — количество блоков</div>
+                <div class="func-desc">
+                    Перемещает черепашку вверх по оси Y на <code>n</code> блоков.
+                </div>
+                <div class="func-example">up(3)  <span class="code-comment"># Вверх на 3 блока</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">down(n=1)</div>
+                <div class="func-params">Параметры: n — количество блоков</div>
+                <div class="func-desc">
+                    Перемещает черепашку вниз по оси Y на <code>n</code> блоков.
+                </div>
+                <div class="func-example">down(2)  <span class="code-comment"># Вниз на 2 блока</span></div>
+            </div>
+
+            <h2 id="turn">left() / right()</h2>
+            <div class="func-card">
+                <div class="func-name">left(angle=90)</div>
+                <div class="func-params">Параметры: angle — угол поворота в градусах</div>
+                <div class="func-desc">
+                    Поворачивает черепашку влево (против часовой стрелки) на заданный угол.
+                </div>
+                <div class="func-example">left(45)  <span class="code-comment"># Повернуть влево на 45°</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">right(angle=90)</div>
+                <div class="func-params">Параметры: angle — угол поворота в градусах</div>
+                <div class="func-desc">
+                    Поворачивает черепашку вправо (по часовой стрелке) на заданный угол.
+                </div>
+                <div class="func-example">right(90)  <span class="code-comment"># Повернуть вправо на 90°</span></div>
+            </div>
+
+            <p><strong>Сокращения:</strong> <code>lt()</code> = left(), <code>rt()</code> = right()</p>
+
+            <h2 id="pitch">pitch_up() / pitch_down()</h2>
+            <div class="func-card">
+                <div class="func-name">pitch_up(angle=90)</div>
+                <div class="func-params">Параметры: angle — угол наклона в градусах</div>
+                <div class="func-desc">
+                    Наклоняет направление черепашки вверх. После этого <code>forward()</code> будет двигать черепашку по диагонали вверх.
+                </div>
+                <div class="func-example">pitch_up(45)  <span class="code-comment"># Наклон вверх на 45°</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">pitch_down(angle=90)</div>
+                <div class="func-params">Параметры: angle — угол наклона в градусах</div>
+                <div class="func-desc">
+                    Наклоняет направление черепашки вниз.
+                </div>
+                <div class="func-example">pitch_down(30)  <span class="code-comment"># Наклон вниз на 30°</span></div>
+            </div>
+
+            <h2 id="goto">goto() / home()</h2>
+            <div class="func-card">
+                <div class="func-name">goto(x, y, z)</div>
+                <div class="func-params">Параметры: x, y, z — координаты точки</div>
+                <div class="func-desc">
+                    Телепортирует черепашку в указанную точку <strong>без рисования</strong>.
+                </div>
+                <div class="func-example">goto(10, 5, -3)  <span class="code-comment"># Переместиться в точку</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">home()</div>
+                <div class="func-params">Без параметров</div>
+                <div class="func-desc">
+                    Возвращает черепашку в начало координат <code>(0, 0, 0)</code> и сбрасывает направление.
+                </div>
+                <div class="func-example">home()  <span class="code-comment"># Вернуться в начало</span></div>
+            </div>
+
+            <h2 id="pen">penup() / pendown()</h2>
+            <div class="func-card">
+                <div class="func-name">penup()</div>
+                <div class="func-params">Без параметров</div>
+                <div class="func-desc">
+                    Поднимает перо. Черепашка перестаёт оставлять воксели при движении.
+                </div>
+                <div class="func-example">penup()  <span class="code-comment"># Поднять перо</span></div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-name">pendown()</div>
+                <div class="func-params">Без параметров</div>
+                <div class="func-desc">
+                    Опускает перо. Черепашка снова оставляет воксели при движении.
+                </div>
+                <div class="func-example">pendown()  <span class="code-comment"># Опустить перо</span></div>
+            </div>
+
+            <p><strong>Сокращения:</strong> <code>pu()</code> = penup(), <code>pd()</code> = pendown()</p>
+
+            <h2 id="color">color()</h2>
+            <div class="func-card">
+                <div class="func-name">color(r, g, b)</div>
+                <div class="func-params">Параметры: r, g, b — компоненты цвета (0-255)</div>
+                <div class="func-desc">
+                    Устанавливает цвет вокселей в формате RGB. Все последующие воксели будут этого цвета.
+                </div>
+                <div class="func-example">color(255, 0, 128)  <span class="code-comment"># Розовый цвет</span></div>
+            </div>
+
+            <div class="info-box tip">
+                <span class="info-box-icon">🎨</span>
+                <div class="info-box-content">
+                    <div class="info-box-title">Популярные цвета</div>
+                    <p class="info-box-text">
+                        Красный: <code>color(255, 0, 0)</code><br>
+                        Зелёный: <code>color(0, 255, 0)</code><br>
+                        Синий: <code>color(0, 0, 255)</code><br>
+                        Жёлтый: <code>color(255, 255, 0)</code><br>
+                        Фиолетовый: <code>color(128, 0, 255)</code>
+                    </p>
+                </div>
+            </div>
+
+            <h2 id="place">place()</h2>
+            <div class="func-card">
+                <div class="func-name">place(x, y, z, r=None, g=None, b=None)</div>
+                <div class="func-params">Параметры: x, y, z — координаты; r, g, b — опциональный цвет</div>
+                <div class="func-desc">
+                    Размещает один воксель в указанных координатах. Не перемещает черепашку.
+                    Если цвет не указан, используется текущий цвет.
+                </div>
+                <div class="func-example">place(5, 10, 3, 255, 0, 0)  <span class="code-comment"># Красный воксель</span></div>
+            </div>
+
+            <h2 id="example-spiral">Пример: Спираль</h2>
+            <pre><code><span class="code-keyword">from</span> turtle3d <span class="code-keyword">import</span> *
+
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">60</span>):
+    <span class="code-comment"># Градиент цвета</span>
+    <span class="code-function">color</span>(<span class="code-number">255</span> - i*<span class="code-number">4</span>, <span class="code-number">50</span> + i*<span class="code-number">3</span>, i*<span class="code-number">4</span>)
+    
+    <span class="code-function">forward</span>(<span class="code-number">2</span>)
+    <span class="code-function">up</span>(<span class="code-number">1</span>)
+    <span class="code-function">right</span>(<span class="code-number">15</span>)</code></pre>
+
+            <h2 id="example-cube">Пример: Полый куб</h2>
+            <pre><code><span class="code-keyword">from</span> turtle3d <span class="code-keyword">import</span> *
+
+size = <span class="code-number">8</span>
+
+<span class="code-keyword">for</span> y <span class="code-keyword">in</span> <span class="code-function">range</span>(size):
+    <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-function">range</span>(size):
+        <span class="code-keyword">for</span> z <span class="code-keyword">in</span> <span class="code-function">range</span>(size):
+            <span class="code-comment"># Только грани куба</span>
+            <span class="code-keyword">if</span> x == <span class="code-number">0</span> <span class="code-keyword">or</span> x == size-<span class="code-number">1</span> <span class="code-keyword">or</span> \
+               y == <span class="code-number">0</span> <span class="code-keyword">or</span> y == size-<span class="code-number">1</span> <span class="code-keyword">or</span> \
+               z == <span class="code-number">0</span> <span class="code-keyword">or</span> z == size-<span class="code-number">1</span>:
+                <span class="code-function">place</span>(x, y, z, <span class="code-number">100</span>, <span class="code-number">200</span>, <span class="code-number">255</span>)</code></pre>
+
+            <h2 id="example-fractal">Пример: Фрактальное дерево</h2>
+            <pre><code><span class="code-keyword">from</span> turtle3d <span class="code-keyword">import</span> *
+
+<span class="code-keyword">def</span> <span class="code-function">branch</span>(length, depth):
+    <span class="code-keyword">if</span> depth == <span class="code-number">0</span>:
+        <span class="code-keyword">return</span>
+    
+    <span class="code-comment"># Цвет зависит от глубины</span>
+    g = <span class="code-number">100</span> + depth * <span class="code-number">30</span>
+    <span class="code-function">color</span>(<span class="code-number">80</span>, g, <span class="code-number">50</span>)
+    
+    <span class="code-function">forward</span>(length)
+    
+    <span class="code-comment"># Две ветки</span>
+    <span class="code-function">left</span>(<span class="code-number">30</span>)
+    <span class="code-function">pitch_up</span>(<span class="code-number">20</span>)
+    <span class="code-function">branch</span>(length - <span class="code-number">1</span>, depth - <span class="code-number">1</span>)
+    <span class="code-function">pitch_down</span>(<span class="code-number">20</span>)
+    <span class="code-function">right</span>(<span class="code-number">60</span>)
+    <span class="code-function">branch</span>(length - <span class="code-number">1</span>, depth - <span class="code-number">1</span>)
+    <span class="code-function">left</span>(<span class="code-number">30</span>)
+    
+    <span class="code-function">backward</span>(length)
+
+<span class="code-comment"># Запуск</span>
+<span class="code-function">pitch_up</span>(<span class="code-number">90</span>)  <span class="code-comment"># Смотреть вверх</span>
+<span class="code-function">branch</span>(<span class="code-number">5</span>, <span class="code-number">4</span>)</code></pre>
+
+            <div class="info-box warning">
+                <span class="info-box-icon">⚠️</span>
+                <div class="info-box-content">
+                    <div class="info-box-title">Производительность</div>
+                    <p class="info-box-text">
+                        Большое количество вокселей (>10000) может замедлить рендеринг.
+                        Используйте <code>penup()</code> для перемещения без рисования.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Highlight active section in sidebar
+        const sections = document.querySelectorAll('h2[id], h3[id]');
+        const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+
+        // Mobile sidebar
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('open');
+        }
+
+        // Close sidebar when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 900) {
+                    toggleSidebar();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
